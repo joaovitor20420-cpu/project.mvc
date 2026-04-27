@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Spring MVC App</title>
+</head>
+<body>
+    <h1 th:text="${menssagem}"></h1>
+    <form th:action="@{/produto}" th:object="${produto}" method="get">
+        <input type="text" th:field="*{nome}" placeholder="Nome do produto">
+        <input type="number" th:field="*{preco}" placeholder="Preço do produto">
+        <button type="submit">Buscar</button>
+    </form>
+
+    <div th:if="${produto.nome != null}">
+        <h2 th:text="${produto.nome}"> Nome</h2>
+        <h2 th:text="${produto.preco}"> Preço</h2>
+    </div>
+</body>
+</html>
