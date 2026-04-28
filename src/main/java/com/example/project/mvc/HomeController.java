@@ -8,7 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-
+import org.springframework.web.bind.annotation.PathVariable;
 import com.Produto;
 
 @Controller
@@ -32,6 +32,13 @@ public class HomeController {
         parametroProduto.setId(counter.incrementAndGet());
         produtos.add(parametroProduto);
         return "redirect:/";
+    }
+
+    @GetMapping("/editarProduto/{id}")
+    public String editarProduto(@PathVariable Long id, Model model){
+        Produto produto = produtos.stream().filter(p -> p.getId().equals(id)).findFirst().orElse(null);
+        model.addAttribute("produto", produto);
+        return "index";
     }
 
 }

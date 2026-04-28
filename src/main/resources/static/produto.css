@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
 /* Sobrescrever as cores primary, info, success e warning do Bootstrap */
 :root {
     --bs-primary: #9747ff;
@@ -8,6 +10,18 @@
     --bs-success-rgb: 59, 202, 74;
     --bs-warning: #ffb806;
     --bs-warning-rgb: 255, 184, 6;
+    --bg-light-gray: #f8f9fc;
+    --sidebar-width: 250px;
+    --sidebar-bg: #ffffff;
+    --topbar-height: 70px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light-gray);
+    color: #495057;
+    margin: 0;
+    overflow-x: hidden;
 }
 
 /* Cores primary customizadas */
@@ -193,4 +207,195 @@
 
 .modal-title .text-primary {
     color: #9747ff !important;
+}
+
+/* --- Layout Admin --- */
+#wrapper {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--sidebar-bg);
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-brand {
+    height: var(--topbar-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--bs-primary);
+    text-decoration: none;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.sidebar-nav {
+    padding: 1rem 0;
+    flex-grow: 1;
+}
+
+.nav-item {
+    margin-bottom: 0.5rem;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    color: #858796;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+    text-decoration: none;
+}
+
+.nav-link i {
+    width: 20px;
+    margin-right: 10px;
+    font-size: 1.1rem;
+}
+
+.nav-link:hover, .nav-item.active .nav-link {
+    color: var(--bs-primary);
+    background-color: rgba(151, 71, 255, 0.05);
+    border-right: 4px solid var(--bs-primary);
+}
+
+/* Content Area */
+#content-wrapper {
+    flex-grow: 1;
+    margin-left: var(--sidebar-width);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: all 0.3s;
+}
+
+/* Topbar */
+.topbar {
+    height: var(--topbar-height);
+    background-color: #fff;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    z-index: 999;
+}
+
+.topbar-search input {
+    background-color: #f8f9fc;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    width: 300px;
+}
+
+.topbar-search input:focus {
+    box-shadow: none;
+    outline: none;
+    border: 1px solid var(--bs-primary);
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #858796;
+    font-weight: 500;
+}
+
+.topbar-user img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Main Content Padding */
+.main-content {
+    padding: 2rem;
+    flex-grow: 1;
+}
+
+/* UI/UX Refinements for Components */
+.card {
+    border: none;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: 0 0.5rem 2rem 0 rgba(58, 59, 69, 0.15);
+}
+
+.card-header {
+    background-color: #fff !important;
+    border-bottom: 1px solid #e3e6f0;
+    color: var(--bs-primary) !important;
+    font-weight: 700;
+    padding: 1rem 1.25rem;
+    border-top-left-radius: 0.75rem !important;
+    border-top-right-radius: 0.75rem !important;
+    display: flex;
+    align-items: center;
+}
+
+.form-control, .form-select {
+    border-radius: 0.5rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid #d1d3e2;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.25rem rgba(151, 71, 255, 0.25);
+}
+
+.table th {
+    font-weight: 600;
+    color: #858796;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid #e3e6f0 !important;
+    padding-bottom: 1rem;
+}
+
+.table td {
+    padding: 1rem;
+    vertical-align: middle;
+    color: #5a5c69;
+}
+
+.btn {
+    border-radius: 0.5rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    transition: all 0.2s;
+}
+
+.btn-sm {
+    padding: 0.25rem 0.5rem;
+}
+
+.badge {
+    padding: 0.4em 0.8em;
+    border-radius: 30px;
+    font-weight: 600;
 }
