@@ -80,7 +80,7 @@
                             </div>
                             <div class="card-body">
                                 <form id="formCriarProduto" th:action="@{/salvarProduto}" method="POST">
-                                    <input type="hidden" id="produtoId" name="id">
+                                    <input type="hidden" id="produtoId" th:field="${produto.id}">
                                     <div class="row gx-4">
                                         <div class="col-md-6 mb-3">
                                             <label for="produtoNome" class="form-label text-muted fw-bold small text-uppercase">Nome do Produto *</label>
@@ -168,13 +168,13 @@
                                         </td>
                                         <td class="text-center pe-4">
                                             <div class="btn-group btn-group-sm" role="group">
-                                                <a th:href="@{/editarProduto/{id}(id=${produto.id})}" class="btn btn-outline-primary" title="Editar">
+                                                <a th:href="@{/editarProduto/{id} (id=${produto.id})}" class="btn btn-outline-primary" title="Editar">
                                                     <i class="fas fa-edit"></i>
                                                 </a>
                                                 <button type="button" class="btn btn-outline-danger btn-excluir-produto" title="Excluir"
                                                     th:data-id="${produto.id}" th:data-nome="${produto.nome}">
                                                     <i class="fas fa-trash"></i>
-                                                </button>
+                                                </button>                                                 
                                             </div>
                                         </td>
                                     </tr>
@@ -219,5 +219,21 @@
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Quando clicar no botão de excluir, abre o modal com os dados do produto
+        document.querySelectorAll('.btn-excluir-produto').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                var id = this.getAttribute('data-id');
+                var nome = this.getAttribute('data-nome');
+
+                document.getElementById('excluirProdutoNome').textContent = nome;
+                document.getElementById('excluirProdutoId').textContent = id;
+                document.getElementById('formExcluirProduto').action = '/deletarProduto/' + id;
+
+                var modal = new bootstrap.Modal(document.getElementById('excluirProdutoModal'));
+                modal.show();
+            });
+        });
+    </script>
 </body>
 </html>

@@ -9,9 +9,10 @@ public class Produto {
     private double preco;
     private String categoria;
     private Integer Quantidade;
-    
+
     public Produto() {
     }
+
     public Produto(Long id, String nome, double preco, String categoria, Integer quantidade) {
         this.id = id;
         this.nome = nome;
@@ -23,6 +24,7 @@ public class Produto {
     public Long getId() {
         return id;
     }
+
     public void setId(Long id) {
         this.id = id;
     }
@@ -61,6 +63,12 @@ public class Produto {
 
     @Override
     public String toString() {
-        return "Produto [id=" + id + ", nome=" + nome + ", preco=" + preco + ", categoria=" + categoria + ", Quantidade=" + Quantidade +"]";
+        return "Produto [id=" + id + ", nome=" + nome + ", preco=" + preco + ", categoria=" + categoria
+                + ", Quantidade=" + Quantidade + "]";
+    }
+
+    public int size() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'size'");
     }
 }
