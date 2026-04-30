@@ -5,18 +5,18 @@ import java.util.concurrent.atomic.AtomicLong;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+
 import com.Produto;
+import jakarta.validation.Valid;
 
 @Controller
 public class HomeController {
     private ArrayList<Produto> produtos = new ArrayList<>();
-
-    private Produto produto = new Produto();
     private static final AtomicLong counter = new AtomicLong(0);
 
     @GetMapping("/")
@@ -28,7 +28,16 @@ public class HomeController {
     }
 
     @PostMapping("/salvarProduto")
-    public String salvarProduto(@ModelAttribute Produto parametroProduto) {
+    public String salvarProduto(@Valid @ModelAttribute Produto parametroProduto,
+                                BindingResult result,
+                                Model model) {
+        // Se houver erros de validação, volta pro formulário com os erros
+        if (result.hasErrors()) {
+            model.addAttribute("produto", parametroProduto);
+            model.addAttribute("produtos", produtos);
+            return "index";
+        }
+
         if (parametroProduto.getId() != null) {
             // Editar: encontra o produto pelo ID e substitui
             for (int i = 0; i < produtos.size(); i++) {
@@ -56,9 +65,9 @@ public class HomeController {
             return "redirect:/";
         }
 
-        model.addAttribute("produto", produto); // preenche o formulário
-        model.addAttribute("produtos", produtos); // mantém a tabela
-        return "index"; // retorna a VIEW, não redirect!
+        model.addAttribute("produto", produto);
+        model.addAttribute("produtos", produtos);
+        return "index";
     }
 
     @PostMapping("/deletarProduto/{id}")
@@ -66,5 +75,4 @@ public class HomeController {
         produtos.removeIf(p -> p.getId().equals(id));
         return "redirect:/";
     }
-
 }

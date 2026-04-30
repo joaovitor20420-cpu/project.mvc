@@ -79,33 +79,37 @@
                                 <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-edit me-2"></i>Cadastrar/Editar Produto</h6>
                             </div>
                             <div class="card-body">
-                                <form id="formCriarProduto" th:action="@{/salvarProduto}" method="POST">
-                                    <input type="hidden" id="produtoId" th:field="${produto.id}">
+                                <form id="formCriarProduto" th:action="@{/salvarProduto}" th:object="${produto}" method="POST">
+                                    <input type="hidden" th:field="*{id}">
                                     <div class="row gx-4">
                                         <div class="col-md-6 mb-3">
                                             <label for="produtoNome" class="form-label text-muted fw-bold small text-uppercase">Nome do Produto *</label>
-                                            <input type="text" class="form-control" id="produtoNome" th:field="${produto.nome}" placeholder="Ex: Smartphone XYZ" required>
+                                            <input type="text" class="form-control" id="produtoNome" th:field="*{nome}"
+                                                   th:classappend="${#fields.hasErrors('nome')} ? 'is-invalid'" placeholder="Ex: Smartphone XYZ" required>
+                                            <div class="invalid-feedback" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></div>
                                         </div>
                                         <div class="col-md-6 mb-3">
                                             <label for="produtoCategoria" class="form-label text-muted fw-bold small text-uppercase">Categoria *</label>
-                                            <select class="form-select" th:id="${produto.categoria}" th:field="${produto.categoria}" required>
-                                                <option th:selected="${produto.categoria == ''}" value="">Selecione uma categoria</option>
-                                                <option th:selected="${produto.categoria == 'SMARTPHONE'}" value="SMARTPHONE">Smartphone</option>
-                                                <option th:selected="${produto.categoria == 'LAPTOP'}" value="LAPTOP">Laptop</option>
-                                                <option th:selected="${produto.categoria == 'DESKTOP'}" value="DESKTOP">Desktop</option>
-                                                <option th:selected="${produto.categoria == 'TABLET'}" value="TABLET">Tablet</option>
-                                                <option th:selected="${produto.categoria == 'MOUSE'}" value="MOUSE">Mouse</option>
-                                                <option th:selected="${produto.categoria == 'TECLADO'}" value="TECLADO">Teclado</option>
-                                                <option th:selected="${produto.categoria == 'MONITOR'}" value="MONITOR">Monitor</option>
-                                                <option th:selected="${produto.categoria == 'FONE_DE_OUVIDO'}" value="FONE_DE_OUVIDO">Fone de Ouvido</option>
-                                                <option th:selected="${produto.categoria == 'CAIXA_DE_SOM'}" value="CAIXA_DE_SOM">Caixa de Som</option>
-                                                <option th:selected="${produto.categoria == 'WEBCAM'}" value="WEBCAM">Webcam</option>
-                                                <option th:selected="${produto.categoria == 'IMPRESSORA'}" value="IMPRESSORA">Impressora</option>
-                                                <option th:selected="${produto.categoria == 'ROTEADOR'}" value="ROTEADOR">Roteador</option>
-                                                <option th:selected="${produto.categoria == 'HD_EXTERNO'}" value="HD_EXTERNO">HD Externo</option>
-                                                <option th:selected="${produto.categoria == 'PENDRIVE'}" value="PENDRIVE">Pendrive</option>
-                                                <option th:selected="${produto.categoria == 'CARREGADOR'}" value="CARREGADOR">Carregador</option>
+                                            <select class="form-select" id="produtoCategoria" th:field="*{categoria}"
+                                                    th:classappend="${#fields.hasErrors('categoria')} ? 'is-invalid'" required>
+                                                <option value="">Selecione uma categoria</option>
+                                                <option value="SMARTPHONE">Smartphone</option>
+                                                <option value="LAPTOP">Laptop</option>
+                                                <option value="DESKTOP">Desktop</option>
+                                                <option value="TABLET">Tablet</option>
+                                                <option value="MOUSE">Mouse</option>
+                                                <option value="TECLADO">Teclado</option>
+                                                <option value="MONITOR">Monitor</option>
+                                                <option value="FONE_DE_OUVIDO">Fone de Ouvido</option>
+                                                <option value="CAIXA_DE_SOM">Caixa de Som</option>
+                                                <option value="WEBCAM">Webcam</option>
+                                                <option value="IMPRESSORA">Impressora</option>
+                                                <option value="ROTEADOR">Roteador</option>
+                                                <option value="HD_EXTERNO">HD Externo</option>
+                                                <option value="PENDRIVE">Pendrive</option>
+                                                <option value="CARREGADOR">Carregador</option>
                                             </select>
+                                            <div class="invalid-feedback" th:if="${#fields.hasErrors('categoria')}" th:errors="*{categoria}"></div>
                                         </div>
                                     </div>
                                     <div class="row gx-4">
@@ -113,12 +117,16 @@
                                             <label for="produtoPreco" class="form-label text-muted fw-bold small text-uppercase">Preço (R$) *</label>
                                             <div class="input-group">
                                                 <span class="input-group-text bg-light text-muted border-end-0">R$</span>
-                                                <input type="number" class="form-control border-start-0 ps-0" id="produtoPreco" th:field="${produto.preco}" step="0.01" min="0" placeholder="0.00" required>
+                                                <input type="number" class="form-control border-start-0 ps-0" id="produtoPreco" th:field="*{preco}"
+                                                       th:classappend="${#fields.hasErrors('preco')} ? 'is-invalid'" step="0.01" min="0" placeholder="0.00" required>
+                                                <div class="invalid-feedback" th:if="${#fields.hasErrors('preco')}" th:errors="*{preco}"></div>
                                             </div>
                                         </div>
                                         <div class="col-md-6 mb-3">
                                             <label for="produtoEstoque" class="form-label text-muted fw-bold small text-uppercase">Quantidade em Estoque *</label>
-                                            <input type="number" class="form-control" id="produtoEstoque" th:field="${produto.quantidade}" min="0" placeholder="0" required>
+                                            <input type="number" class="form-control" id="produtoEstoque" th:field="*{quantidade}"
+                                                   th:classappend="${#fields.hasErrors('quantidade')} ? 'is-invalid'" min="0" placeholder="0" required>
+                                            <div class="invalid-feedback" th:if="${#fields.hasErrors('quantidade')}" th:errors="*{quantidade}"></div>
                                         </div>
                                     </div>
                                     <div class="d-flex justify-content-end gap-2 mt-2">
