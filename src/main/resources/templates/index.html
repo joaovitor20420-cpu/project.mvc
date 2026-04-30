@@ -36,9 +36,17 @@
         <!-- Content Wrapper -->
         <div id="content-wrapper">
             <!-- Topbar -->
+            <!-- Backdrop para sidebar mobile -->
+            <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
             <nav class="topbar">
-                <div class="topbar-title">
-                    <h1 class="h4 mb-0 fw-bold"><i class="fas fa-box-open me-2 text-primary"></i>Gestão de Produtos</h1>
+                <div class="d-flex align-items-center gap-2">
+                    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Abrir menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="topbar-title">
+                        <h1 class="h4 mb-0 fw-bold"><i class="fas fa-box-open me-2 text-primary"></i>Gestão de Produtos</h1>
+                    </div>
                 </div>
                 <div class="topbar-actions">
                     <span class="badge bg-primary-subtle text-primary px-3 py-2">
@@ -157,22 +165,22 @@
                                 </thead>
                                 <tbody>
                                     <tr th:each="prod : ${produtos}" th:classappend="${prod.quantidade == 0} ? 'table-warning'">
-                                        <td class="ps-4"><span th:text="${'#' + prod.id}" class="text-muted fw-bold"></span></td>
-                                        <td>
+                                        <td class="ps-4" data-label="ID"><span th:text="${'#' + prod.id}" class="text-muted fw-bold"></span></td>
+                                        <td data-label="Produto">
                                             <div class="fw-bold text-dark" th:text="${prod.nome}"></div>
                                         </td>
-                                        <td>
+                                        <td data-label="Categoria">
                                             <span th:text="${prod.categoria}" class="badge bg-primary-subtle text-primary"></span>
                                         </td>
-                                        <td>
+                                        <td data-label="Preço">
                                             <strong class="text-success" th:text="${'R$ ' + #numbers.formatDecimal(prod.preco, 1, 2)}"></strong>
                                         </td>
-                                        <td>
+                                        <td data-label="Estoque">
                                             <span th:text="${(prod.quantidade != null ? prod.quantidade : 0) + ' un.'}"
                                                   th:classappend="${prod.quantidade == 0} ? 'text-danger bg-danger-subtle' : 'text-dark bg-light'"
                                                   class="badge border"></span>
                                         </td>
-                                        <td class="text-center pe-4">
+                                        <td class="text-center pe-4" data-label="">
                                             <div class="btn-group btn-group-sm" role="group">
                                                 <a th:href="@{/editarProduto/{id} (id=${prod.id})}" class="btn btn-outline-primary" title="Editar">
                                                     <i class="fas fa-edit"></i>
@@ -246,6 +254,25 @@
                 modal.show();
             });
         });
+
+        // Sidebar toggle para mobile
+        var sidebar = document.querySelector('.sidebar');
+        var toggle = document.getElementById('sidebarToggle');
+        var backdrop = document.getElementById('sidebarBackdrop');
+
+        if (toggle) {
+            toggle.addEventListener('click', function() {
+                sidebar.classList.toggle('show');
+                backdrop.classList.toggle('show');
+            });
+        }
+
+        if (backdrop) {
+            backdrop.addEventListener('click', function() {
+                sidebar.classList.remove('show');
+                backdrop.classList.remove('show');
+            });
+        }
     </script>
 </body>
 </html>
