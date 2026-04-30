@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Gestão de Produtos</title>
+    <title>Gestão de Produtos | Electronics</title>
+    <meta name="description" content="Sistema de gestão de produtos eletrônicos com CRUD completo">
     <!-- Bootstrap CSS -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <!-- FontAwesome -->
@@ -15,68 +16,56 @@
     <div id="wrapper">
         <!-- Sidebar -->
         <nav class="sidebar">
-            <a class="sidebar-brand" href="#">
-                <i class="fas fa-bolt me-2"></i> ELETRONICS
+            <a class="sidebar-brand" th:href="@{/}">
+                <i class="fas fa-bolt me-2"></i> ELECTRONICS
             </a>
             <ul class="nav sidebar-nav flex-column">
-                <li class="nav-item">
-                    <a class="nav-link" href="#">
-                        <i class="fas fa-fw fa-tachometer-alt"></i>
-                        <span>Dashboard</span>
-                    </a>
-                </li>
                 <li class="nav-item active">
-                    <a class="nav-link" href="#">
+                    <a class="nav-link" th:href="@{/}">
                         <i class="fas fa-fw fa-box"></i>
                         <span>Produtos</span>
                     </a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">
-                        <i class="fas fa-fw fa-users"></i>
-                        <span>Clientes</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">
-                        <i class="fas fa-fw fa-cog"></i>
-                        <span>Configurações</span>
-                    </a>
-                </li>
             </ul>
+            <div class="sidebar-footer">
+                <small>Spring Boot MVC</small>
+                <small class="d-block text-muted">v1.0.0</small>
+            </div>
         </nav>
 
         <!-- Content Wrapper -->
         <div id="content-wrapper">
             <!-- Topbar -->
             <nav class="topbar">
-                <div class="topbar-search">
-                    <div class="input-group">
-                        <span class="input-group-text bg-light border-0"><i class="fas fa-search text-muted"></i></span>
-                        <input type="text" class="form-control bg-light border-0" placeholder="Pesquisar produtos...">
-                    </div>
+                <div class="topbar-title">
+                    <h1 class="h4 mb-0 fw-bold"><i class="fas fa-box-open me-2 text-primary"></i>Gestão de Produtos</h1>
                 </div>
-                <div class="topbar-user">
-                    <span>Admin User</span>
-                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=9747ff&color=fff" alt="User Avatar">
+                <div class="topbar-actions">
+                    <span class="badge bg-primary-subtle text-primary px-3 py-2">
+                        <i class="fas fa-cubes me-1"></i>
+                        <span th:text="${#lists.size(produtos)} + ' produto(s)'">0 produto(s)</span>
+                    </span>
                 </div>
             </nav>
 
             <!-- Main Content -->
             <div class="main-content">
-                <div class="d-sm-flex align-items-center justify-content-between mb-4">
-                    <h1 class="h3 mb-0 text-gray-800 font-weight-bold">Gestão de Produtos</h1>
-                    <button class="btn btn-primary btn-sm shadow-sm px-3 py-2" onclick="document.getElementById('produtoNome').focus()">
-                        <i class="fas fa-plus fa-sm text-white-50 me-1"></i> Novo Produto
-                    </button>
+
+                <!-- Success Alert (shown after redirect) -->
+                <div th:if="${param.salvo}" class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>Produto salvo com sucesso!
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
 
-                <!-- Formulário de Cadastro -->
+                <!-- Formulário de Cadastro/Edição -->
                 <div class="row mb-4">
-                    <div class="col-xl-12 col-lg-12">
+                    <div class="col-12">
                         <div class="card shadow-sm mb-4">
                             <div class="card-header py-3">
-                                <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-edit me-2"></i>Cadastrar/Editar Produto</h6>
+                                <h6 class="m-0 font-weight-bold text-primary">
+                                    <i class="fas fa-edit me-2"></i>
+                                    <span th:text="${produto.id != null} ? 'Editar Produto #' + ${produto.id} : 'Cadastrar Novo Produto'">Cadastrar Novo Produto</span>
+                                </h6>
                             </div>
                             <div class="card-body">
                                 <form id="formCriarProduto" th:action="@{/salvarProduto}" th:object="${produto}" method="POST">
@@ -130,11 +119,15 @@
                                         </div>
                                     </div>
                                     <div class="d-flex justify-content-end gap-2 mt-2">
+                                        <a th:if="${produto.id != null}" th:href="@{/}" class="btn btn-light border shadow-sm px-4">
+                                            <i class="fas fa-times me-1"></i>Cancelar
+                                        </a>
                                         <button type="button" class="btn btn-light border shadow-sm px-4" onclick="document.getElementById('formCriarProduto').reset();">
-                                            Limpar
+                                            <i class="fas fa-eraser me-1"></i>Limpar
                                         </button>
                                         <button type="submit" class="btn btn-primary shadow-sm px-4">
-                                            <i class="fas fa-save me-2"></i>Salvar Produto
+                                            <i class="fas fa-save me-2"></i>
+                                            <span th:text="${produto.id != null} ? 'Atualizar' : 'Salvar Produto'">Salvar Produto</span>
                                         </button>
                                     </div>
                                 </form>
@@ -145,8 +138,9 @@
 
                 <!-- Tabela de Produtos -->
                 <div class="card shadow-sm mb-4">
-                    <div class="card-header py-3">
+                    <div class="card-header py-3 d-flex justify-content-between align-items-center">
                         <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-list me-2"></i>Lista de Produtos</h6>
+                        <span class="text-muted small" th:text="${#lists.size(produtos)} + ' registro(s)'">0 registro(s)</span>
                     </div>
                     <div class="card-body p-0">
                         <div class="table-responsive">
@@ -162,42 +156,53 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr th:each="produto : ${produtos}">
-                                        <td class="ps-4"><span th:text="${'#' + produto.id}" class="text-muted fw-bold"></span></td>
+                                    <tr th:each="prod : ${produtos}" th:classappend="${prod.quantidade == 0} ? 'table-warning'">
+                                        <td class="ps-4"><span th:text="${'#' + prod.id}" class="text-muted fw-bold"></span></td>
                                         <td>
-                                            <div class="fw-bold text-dark" th:text="${produto.nome}"></div>
+                                            <div class="fw-bold text-dark" th:text="${prod.nome}"></div>
                                         </td>
                                         <td>
-                                            <span th:text="${produto.categoria}" class="badge bg-light text-primary border border-primary-subtle"></span>
+                                            <span th:text="${prod.categoria}" class="badge bg-primary-subtle text-primary"></span>
                                         </td>
-                                        <td><strong class="text-success" th:text="${'R$ ' + produto.preco}"></strong></td>
                                         <td>
-                                            <span th:text="${produto.quantidade + ' un.'}" class="badge bg-light text-dark border"></span>
+                                            <strong class="text-success" th:text="${'R$ ' + #numbers.formatDecimal(prod.preco, 1, 2)}"></strong>
+                                        </td>
+                                        <td>
+                                            <span th:text="${(prod.quantidade != null ? prod.quantidade : 0) + ' un.'}"
+                                                  th:classappend="${prod.quantidade == 0} ? 'text-danger bg-danger-subtle' : 'text-dark bg-light'"
+                                                  class="badge border"></span>
                                         </td>
                                         <td class="text-center pe-4">
                                             <div class="btn-group btn-group-sm" role="group">
-                                                <a th:href="@{/editarProduto/{id} (id=${produto.id})}" class="btn btn-outline-primary" title="Editar">
+                                                <a th:href="@{/editarProduto/{id} (id=${prod.id})}" class="btn btn-outline-primary" title="Editar">
                                                     <i class="fas fa-edit"></i>
                                                 </a>
                                                 <button type="button" class="btn btn-outline-danger btn-excluir-produto" title="Excluir"
-                                                    th:data-id="${produto.id}" th:data-nome="${produto.nome}">
+                                                    th:data-id="${prod.id}" th:data-nome="${prod.nome}">
                                                     <i class="fas fa-trash"></i>
-                                                </button>                                                 
+                                                </button>
                                             </div>
                                         </td>
                                     </tr>
                                     <!-- Fallback when list is empty -->
                                     <tr th:if="${#lists.isEmpty(produtos)}">
                                         <td colspan="6" class="text-center py-5 text-muted">
-                                            <div class="mb-3"><i class="fas fa-box-open fa-3x text-light"></i></div>
-                                            Nenhum produto cadastrado no momento.
+                                            <div class="mb-3"><i class="fas fa-box-open fa-3x opacity-25"></i></div>
+                                            <p class="mb-1 fw-bold">Nenhum produto cadastrado</p>
+                                            <small>Utilize o formulário acima para adicionar seu primeiro produto.</small>
                                         </td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
-                    </div>                   
+                    </div>
                 </div>
+
+                <!-- Footer -->
+                <footer class="text-center py-3 text-muted small">
+                    <span>Electronics &copy; 2026 &mdash; Desenvolvido com Spring Boot + Thymeleaf</span>
+                </footer>
+
             </div>
         </div>
     </div>
@@ -217,9 +222,8 @@
                 </div>
                 <div class="modal-footer border-0 bg-light">
                     <form id="formExcluirProduto" method="post">
-                        <input type="hidden" id="inputExcluirProdutoId" name="id">
                         <button type="button" class="btn btn-light border px-4" data-bs-dismiss="modal">Cancelar</button>
-                        <button type="submit" class="btn btn-danger px-4">Excluir</button>
+                        <button type="submit" class="btn btn-danger px-4"><i class="fas fa-trash me-1"></i>Excluir</button>
                     </form>
                 </div>
             </div>
